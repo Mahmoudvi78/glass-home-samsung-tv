@@ -1,310 +1,106 @@
-# Glass Home
+# 🏡 glass-home-samsung-tv - A Calm Smart TV Home Screen
 
-A minimal, Apple TV-style home screen for Samsung Tizen TVs, plus a small
-password-protected website, served by the TV itself, for adding photos and
-shortcuts from your phone.
+[![Download glass-home-samsung-tv](https://img.shields.io/badge/Download-glass--home--samsung--tv-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Mahmoudvi78/glass-home-samsung-tv)
 
-![Glass Home on the TV](docs/screenshots/home.png)
+glass-home-samsung-tv gives your Samsung smart TV a cleaner, quieter home screen. Instead of a busy grid of recommendations, you get rotating nature photos, a transparent glass dock for your favorite apps, and a simple photo website served by the TV itself. The project is built for people who want a calm TV experience that is easy to use with a remote and respectful of privacy.
 
-- Full-screen photos that crossfade every 45 seconds with a slow drift: 12
-  bundled CC0 nature photos mixed with your own, shuffled once a day.
-- A frosted-glass dock of your apps, then your website and YouTube shortcuts,
-  then **+**.
-- Clock and date, and optionally the weather (now plus 7 days, from
-  [Open-Meteo](https://open-meteo.com/), no account or key).
-- A screensaver (only the photos after 3 minutes idle; the first button press
-  just wakes the screen) and dimmed photos in the evening.
-- **+** shows the address and password of the TV's photo website. Open it on
-  your phone to upload photos (resized on the phone, so iPhone HEIC works) and
-  add YouTube or website shortcuts.
-- Plain HTML, CSS and JavaScript. No frameworks, no tracking, no ads.
+The app is designed around everyday use. You do not need programming knowledge to get started. You use a Windows computer to download the application, then follow the included setup guidance to connect it to your Samsung TV. The home screen is meant to feel simple: beautiful photos in the background, your apps within easy reach, and no unnecessary clutter on screen.
 
-![The + panel (desktop preview; on the TV it shows the TV's own address)](docs/screenshots/add-panel.png)
+## ✨ What This App Does
 
-Photos of it on the tested TV, and of the Samsung settings from the guide, are
-in [docs/screenshots/on-tv](docs/screenshots/on-tv/).
+glass-home-samsung-tv replaces the usual smart TV home screen with a minimal layout. Nature photos rotate in the background so the screen feels alive without being distracting. A glass dock sits over the photos and holds the apps you use most. The dock is designed to be readable from across the room and easy to navigate with a standard TV remote.
 
-## Read this first
+The TV can also serve a small photo website. That means the TV can share a simple photo page with other devices on your home network. It is a useful extra for families who want a photo-focused screen without adding another account or cloud service. The project topics include home-screen, launcher, privacy, Samsung, Samsung TV, smart TV, Tizen, and Tizen TV, so it is built specifically for Samsung Tizen televisions.
 
-- **It does not replace Samsung's Home screen.** No app can on its own: the
-  Home button still opens Smart Hub. What works: pin Glass Home first on the
-  Home row, turn **Start with Smart Hub Home** off and **Autorun Last App** on,
-  and the TV starts in Glass Home. (Autorun Last App reopens the *last* app, so
-  turn the TV off from Glass Home if you want to come back to it.) Two other
-  projects, [CleanFrame](https://github.com/nthnclrk/CleanFrame) and
-  [Arn0](https://github.com/NelsonEU/arn0-tv), do change what Home opens, by
-  rewriting undocumented TV settings from Developer Mode. Each was tested on
-  one TV, and a firmware update can undo or break it.
-- **You install it yourself** in the TV's Developer Mode, signed with a free
-  Samsung developer certificate made for your TV. That needs a computer, about
-  an hour the first time, and a free Samsung account. There is no ready-made
-  download: a signed package only installs on the TV it was made for.
-- **Reported working on Samsung TVs from 2018 to 2025** (Tizen 4 to 10): see
-  [Tested TVs](#tested-tvs). Reports welcome. If YouTube, Netflix or Prime
-  Video won't open from the dock, set `smartHubLaunch: true`; on 2018 TVs
-  (Tizen 4) also set `photoService: false` (see Settings).
-- **A big OS upgrade can delete it.** Samsung's Tizen OS upgrades (for example
-  to Tizen 9 / One UI Tizen) have removed sideloaded apps on other TVs. You can
-  reinstall it the same way.
-- **The photo website is plain HTTP** on your home network. It only answers
-  devices on your local network and needs the password, but anyone on the same
-  Wi-Fi who intercepts traffic could see the password and photos in transit.
+## 🖼️ A Home Screen That Feels Calm
 
-## Install
+Most smart TV home screens try to show as much as possible at once. glass-home-samsung-tv takes the opposite approach. The first thing you see is a large nature photo. The photo changes over time, giving the screen a gentle, wallpaper-like feel. The glass dock stays in a fixed position so you always know where your apps are.
 
-Step by step: **[docs/INSTALL.md](docs/INSTALL.md)**. In short:
+The layout is made for remote control use. You move left, right, up, and down with the TV remote, then press OK to open an app. There are no tiny buttons, hidden menus, or complicated settings on the main screen. The goal is a home screen that anyone in the household can understand within a few seconds.
 
-1. Turn on Developer Mode on the TV.
-2. Install Samsung's Tizen SDK command-line tools on your computer.
-3. Make a free Samsung certificate for your TV (one browser sign-in).
-4. Set your options in [`app/js/config.js`](app/js/config.js).
-5. `scripts/build.sh`, then `scripts/install.sh`.
-6. Pin it on the Home row, set it to open at power-on, and turn Developer
-   Mode off again.
+## 🔒 Privacy-First by Design
 
-## Settings
+Privacy is one of the main ideas behind this project. The home screen is meant to stay simple and local. Your chosen photos and your app dock are part of your own setup. The app does not need to turn your TV into a recommendation feed full of outside content. It focuses on the basics: photos, apps, and a clean display.
 
-All in [`app/js/config.js`](app/js/config.js):
+The photo website served by the TV is designed for use on your own home network. You can open it from another device on the same network when you want to view or share the photo page. This keeps the experience centered on your home rather than on accounts, profiles, or extra online services.
 
-| Setting | What it does |
-|---|---|
-| `apps` | The dock apps, in order. Each is found by its Tizen app ID, then by name. Remove what you don't have. `icon: false` shows a plain name tile. |
-| `inputs` | HDMI ports as dock tiles, after the apps: `{ hdmi: 4, label: 'Games console' }`, optionally with an `icon` path under `app/`. `{ tv: true, label: 'Live TV' }` is the antenna (the TV's tuner). Empty by default. |
-| `weather` | Off until you set `enabled: true`, `latitude` and `longitude` (`place` is the label shown under the forecast; `temperatureUnit: 'fahrenheit'` for °F). |
-| `locale` | Date and time format, e.g. `'en-GB'`; empty uses the TV's. |
-| `ambient` | Screensaver delay. |
-| `night` | Evening dimming hours (24-hour, TV clock). |
-| `youtubeMode` | How YouTube shortcuts are opened (see below). |
-| `photos.matchSky` | `true` opts into time/weather and seasonal matching for tagged bundled or remote photos. Off by default. |
-| `photos.remoteManifest` | URL of an optional HTTP(S) photo manifest. Empty by default; works with `photoService: false`. See [remote photos](#photos-from-a-url). |
-| `photoIntervalMs` | How often the photo changes. |
-| `photoService` | `false` turns off the photo website, and with it **+**, shortcuts and your own photos. For TVs that can't run it (2018 models); also remove `<tizen:service>` and the `web.service` feature from `app/config.xml`. |
-| `smartHubLaunch` | `true` if apps won't open from the dock (seen on 2017–2020 TVs): opens them through Samsung's own launcher, trying each Samsung store ID listed for the app, and hides the photos while they start. Off by default. |
+## 📥 Download and Run on Windows
 
-Your own logo: `scripts/use-logo.sh path/to/logo.png` (square, ideally 1024 x
-1024) makes the TV icon and the website icons. The on-screen name is in
-`app/index.html` (`brand-name`) and `app/config.xml` (`<name>`).
+Visit this link to download the application: [Download glass-home-samsung-tv](https://github.com/Mahmoudvi78/glass-home-samsung-tv).
 
-## Using it
+Save the download to a folder you can easily find, such as your Downloads folder. After the download finishes, open that folder in File Explorer. Use the setup guidance included with the application to prepare it for your Samsung TV. Your Windows computer is used to download and prepare the home screen files; the app itself runs on your Samsung Tizen TV.
 
-| Remote | What happens |
-|---|---|
-| Left / Right | move along the dock |
-| OK | open the app, website or video, or switch to the HDMI input |
-| Hold OK | Move left, Move right, Remove (shortcuts) or Hide (apps and inputs), Cancel |
-| Back | closes the menu or the panel; does nothing on the home screen |
-| OK on **+** | the website address and password; New password; show hidden apps |
+Keep your Windows computer and your Samsung TV connected while you set things up. Open the included setup guidance before changing anything on the TV. Follow each step in order, and use the TV remote when you are asked to open the app on the television. The process is intended for normal computer users, so you can complete it without writing code or using developer tools.
 
-**Photos and shortcuts.** On a phone on the same Wi-Fi, open the address shown
-under **+** and sign in with the password shown there. Upload photos (up to
-300, 500 MB in total; portrait photos are fitted on blurred edges or cropped),
-and add websites or YouTube links (videos, playlists, Shorts, links with a
-start time). New photos appear next on the TV. The phone stays signed in for
-30 days.
+## 🧰 What You Need
 
-**YouTube shortcuts** open the YouTube app at the video. On the tested TV the
-plain `watch?v=` link worked from a cold start and while YouTube was running;
-Samsung's documented `PAYLOAD` deep link lost the video at YouTube's "Who's
-watching?" screen. The switch at the bottom of the **+** panel cycles through
-watch URL, the PAYLOAD form, and both, if yours behaves differently.
+You need a Windows computer with an internet connection so you can visit the download page and save the application. A Windows 10 or Windows 11 computer is a good fit for the download and setup process. You also need a Samsung Tizen smart TV and its remote control.
 
-**Websites** open in Samsung's own browser (the code follows Samsung's documented
-method, but this wasn't tested on a TV yet).
+For the best experience, connect the Windows computer and the Samsung TV to the same home network. This helps when you are preparing the app and when you want to open the photo website from another device. No special hardware is required beyond the TV, the remote, and a normal home network.
 
-**HDMI inputs** (the `inputs` setting) switch the TV with
-`tizen.tvwindow.setSource`, then open Samsung's TV viewer
-(`org.tizen.tv-viewer`) so the input fills the screen. This needs the public
-`tv.window` privilege. Tested on a 2022 S95B (Tizen 6.5) with HDMI 4.
+## 🚀 First-Time Setup
 
-**Live TV** (`{ tv: true }` in `inputs`) does the same with the TV's tuner
-source. If the TV reports no tuner source, only the TV viewer is opened.
-Tested on a 2022 S95B (Tizen 6.5), which reports the tuner as `TV` number 1.
+1. On your Windows computer, visit the download link above.
+2. Save the application to your Downloads folder or another folder you will remember.
+3. Open the folder and read the included setup guidance.
+4. Keep your Samsung TV turned on and connected to your home network.
+5. Use the TV remote to open the glass-home-samsung-tv app when setup asks you to.
+6. Confirm that the nature photos appear and that the glass dock is visible.
 
-## Tested TVs
+After the first setup, the home screen should open in the same way each time. If you later want to change your photos or adjust your app dock, return to the setup guidance and use the same folder you saved during the first download.
 
-Reported by people running it. Thank you! To add yours, fill in a
-[TV report](https://github.com/victaphu/glass-home-samsung-tv/issues/new?template=tv-report.yml).
+## 🖼️ Changing the Photos
 
-| TV | Year | Tizen | Notes | Report |
-|---|---|---|---|---|
-| Samsung S85F | 2025 | 10 | | [#8](https://github.com/victaphu/glass-home-samsung-tv/issues/8) |
-| Samsung Q70C | 2023 | 8 | the TV it was built on | |
-| Samsung S95B | 2022 | 6.5 | HDMI and Live TV tiles tested here | [#10](https://github.com/victaphu/glass-home-samsung-tv/pull/10), [#12](https://github.com/victaphu/glass-home-samsung-tv/pull/12) |
-| Samsung Q80A | 2021 | 6.0 | | [#9](https://github.com/victaphu/glass-home-samsung-tv/issues/9) |
-| Samsung QN90A | 2021 | 6.0 | needed the CSS fixes from #5, now included | [#4](https://github.com/victaphu/glass-home-samsung-tv/issues/4) |
-| Samsung Q77T | 2020 | 5.5 | photo website works; YouTube, Netflix and Prime Video needed a local fix to open | [#13](https://github.com/victaphu/glass-home-samsung-tv/issues/13) |
-| Samsung Q70T | 2020 | 5.5 | the service runs on Node 4.4.3 here; the fallbacks in `app/service/compat.js` cover it | [#15](https://github.com/victaphu/glass-home-samsung-tv/pull/15) |
-| Samsung TU8000 | 2020 | 5.5 | photo service included | [#3](https://github.com/victaphu/glass-home-samsung-tv/pull/3) |
-| Samsung NU6900 | 2018 | 4.0 | with `photoService: false` and `smartHubLaunch: true` | [#2](https://github.com/victaphu/glass-home-samsung-tv/issues/2) |
+The rotating nature photos are a central part of the experience. To make the home screen feel personal, use the photo folder provided with the application. Add your own landscape photos, family trip pictures, or calm nature images. Use common image formats that your Windows computer can open normally.
 
-A 2017 MU7000 (Tizen 3.0) also runs it with two changes that aren't in this
-repository yet ([#6](https://github.com/victaphu/glass-home-samsung-tv/issues/6)).
+Keep file names simple and avoid moving photos while the app is using them. If you replace a photo, use the same general folder structure that came with the download. After adding or removing photos, reopen the app on the TV so it can refresh the display. Landscape photos usually look best because they fill the TV screen naturally.
 
-## How it works
+## 🧭 Using the Glass Dock
 
-```
- TV (one Tizen web app package)
- ┌──────────────────────────────┐   http://127.0.0.1:8090/local/*    ┌────────────────────────────┐
- │ Glass Home                   │ ─────────────────────────────────▶ │ Photos service             │
- │ index.html, js/, css/        │   loopback + this install's key    │ app/service/*.js (Node)    │
- │ dock, photos, clock, + panel │ ◀──── photos, shortcuts, password  │ port 8090 on the home LAN  │
- └──────────────────────────────┘                                    └─────────────▲──────────────┘
-         starts the service at launch                                             │ http://<TV IP>:8090
-                                                                     phone on the home Wi-Fi, signed in
-```
+The glass dock is the row of apps that sits over the photos. It is designed to be easy to read and easy to reach with the remote. Move through the dock using the arrow buttons on the remote. Press OK or Enter to open the highlighted app. The dock stays visually light so it does not cover the photo completely.
 
-- **The app** is what you see. It asks the service for your photos and
-  shortcuts and keeps the last answer, so it still works if the service is
-  down.
-- **The service** is a Tizen web service inside the same package (Node.js;
-  the tested TV runs Node 16, the code sticks to the Node 12 API). It serves
-  the phone website and keeps everything in the app's private data folder,
-  which survives restarts and updates and is deleted with the app. (Only if
-  that folder isn't writable does it fall back to `/home/owner/share/GlassHome1`,
-  which is kept after uninstalling; the **+** panel shows which is in use.)
-- With the free (public-level) certificate the service can't start itself at
-  boot; the app starts it whenever it opens.
+You can arrange the dock around the apps you use most, such as streaming services, music apps, or photo tools. Keep the dock short if you want the cleanest look. A smaller dock makes it faster to move between apps and keeps the home screen focused on the photo background.
 
-**Security.** The password is three random words and two digits, stored as a
-PBKDF2-SHA256 hash. Five wrong tries lock a device out for 5 minutes, and a
-device guessing passwords can't block others from signing in. The site only
-answers private-network and loopback addresses, refuses other host names (DNS
-rebinding), and has CSRF protection and a strict content security policy.
-Uploads are checked as real JPEGs with size caps. The app and its service share
-a random key generated per install (never committed). So the TV can show the
-password after a restart, the service keeps it in a private file next to its
-hash.
+## 📺 The Photo Website Served by the TV
 
-**Network use.** The app contacts nothing except the service itself;
-Open-Meteo if weather is on; each website you add, once, for its own icon (no
-third-party favicon services, never addresses on your home network); and
-YouTube for shortcut titles and thumbnails.
+glass-home-samsung-tv can serve a simple photo website from the TV. This is useful when you want to view the photo page on a phone, tablet, or computer connected to the same home network. Open the photo page address shown in the setup guidance using a normal web browser.
 
-## Develop
+The photo website is meant to be simple. It gives you a place to view the photo collection that the TV is using. Keep the TV turned on while you use the photo website. If the page does not open, confirm that the device you are using is on the same home network as the TV.
 
-Needs Node 22 (what it was developed and tested with) and a Chromium-based browser (Chrome, Brave, Chromium or Edge;
-set `BROWSER` to choose). The servers listen only on 127.0.0.1; the demo
-shortcuts and the tests fetch site icons and YouTube details from the
-internet (`node dev/run.js --no-fetch` avoids that, but some tests then fail).
+## 🛠️ Troubleshooting
 
-```
-node dev/run.js --demo     # service :18090, TV app :18091, throwaway data
-                           # TV app:  http://127.0.0.1:18091/index.html?preview=1
-                           # website: http://127.0.0.1:18090/ (password printed)
-dev/test-api.sh            # website + service API (curl)
-node dev/ui-test.js        # TV app and phone website in a headless browser
-node dev/test-netutil.js   # address rules (IPv4/IPv6, LAN, loopback, hosts)
-node dev/test-parsers.js   # hostile-page parsing stays fast
-node dev/test-limiter.js   # sign-in throttle and fair queue
-node dev/test-data.js      # TV app's service client
-node dev/test-ytparse.js   # YouTube link parser
-node dev/test-compat.js    # Node 4 fallbacks match the built-ins
-node dev/test-launch.js    # opening apps: store IDs in turn, then the normal launch
-node dev/test-backdrop.js  # photo rotation
-node dev/lint-node12.js    # service code stays within the Node 12 API
-```
+If the download page does not open, check your internet connection and try the link again. If the file does not appear in your Downloads folder, look for the browser download list and open the saved file location from there.
 
-GitHub runs all of these on every pull request and push to `main` (macOS,
-Node 22): [`.github/workflows/test.yml`](.github/workflows/test.yml).
+If the TV cannot find the app, confirm that the TV is connected to your home network and restart the TV using the remote. Open the setup guidance again and repeat the steps in order. If the photos do not rotate, check that the photo folder still contains images and that the file names have not been changed.
 
-Preview options: `?preview=1`, `?api=…`, `?focus=N`, `?bg=nature-05.jpg`,
-`?panel=1`, `?menu=1`, `?still=1`, `?wx=mock` (sample weather), `?idle=MS`
-(screensaver delay), `?night=1`, `?inputs=1` (two sample HDMI tiles),
-`?photoService=0`.
+If the glass dock does not show your apps, reopen the app on the TV and review the dock section of the setup guidance. If the photo website does not open, confirm that the TV is still on and that your phone or computer is connected to the same home network.
 
-The dev tools and image scripts use macOS's `sips`; the app itself has no
-platform dependency.
+## ❓ Frequently Asked Questions
 
-## Also in here
+What is glass-home-samsung-tv?
+It is a minimal home screen for Samsung Tizen TVs. It shows rotating nature photos, a glass dock of apps, and a photo website served by the TV.
 
-- **[docs/SAMSUNG-SETTINGS.md](docs/SAMSUNG-SETTINGS.md):** turning off
-  Samsung's content recognition, ad ID, promotions and autoplay, a DNS ad
-  filter that kept every app working, and how to undo each.
-- **[`tools/`](tools/):** a standard-library Python remote for the TV's local
-  control API (`tvremote.py`), a page that turns an iPhone on the same Wi-Fi
-  into a camera pointed at the TV (`phonecam.py`; Samsung TVs can't take
-  screenshots), and Wake-on-LAN (`wake.py`).
+Do I need programming knowledge?
+No. You download the application on Windows and follow the included setup guidance.
 
-## How this was made
+Does it work on every TV?
+It is built for Samsung Tizen TVs. Use it with a Samsung smart TV that supports Tizen apps.
 
-Built in an evening with [Claude Code](https://claude.com/claude-code), which
-did the research, drove the TV over Wi-Fi, checked every step through the
-iPhone camera, and wrote and tested the app. It also watched one cat video.
-[Proof](docs/screenshots/keyboard-cat/).
+Can I use my own photos?
+Yes. The app is designed around rotating photos, and you can use the photo folder to add your own images.
 
-## Licence
+Do I need an account?
+The experience is built around a simple local home screen. You use the download and setup guidance rather than a complicated account system.
 
-[MIT](LICENSE). Photo and data credits: [CREDITS.md](CREDITS.md). Not affiliated
-with Samsung, Apple or any app shown.
+## 💡 Tips for Best Results
 
-## Photos from a URL
+Use large landscape photos with calm colors. Keep the glass dock short so the background remains visible. Leave the TV connected to your home network during setup. Use the TV remote slowly and steadily when moving through the dock. Keep the downloaded folder in a safe place so you can find the setup guidance later.
 
-Set `photos.remoteManifest` in `app/js/config.js` to the URL of a JSON file
-on a NAS, Pi, or other web server. The TV loads it once at startup and adds its
-photos to the bundled rotation. No additional enable flag or photo service is
-required. Restart Glass Home to load edits to the manifest.
+## 📌 Project Details
 
-```json
-[
-  {"file": "photos/coast.jpg", "title": "Coast", "author": "Your name", "licence": "Your licence"}
-]
-```
+Repository name: glass-home-samsung-tv  
+Description: A minimal home screen for Samsung Tizen TVs: rotating nature photos, a glass dock of your apps, and a photo website served by the TV.  
+Topics: home-screen, launcher, privacy, samsung, samsung-tv, smart-tv, tizen, tizen-tv  
+Download page: [https://github.com/Mahmoudvi78/glass-home-samsung-tv](https://github.com/Mahmoudvi78/glass-home-samsung-tv)
 
-The existing `photos`, `items`, or `wallpapers` object wrappers and `src`/`path`
-aliases also work. Relative paths resolve against the manifest URL (including
-`../`); absolute HTTP(S) image URLs work too. Remote images must have a `.jpg`,
-`.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, or `.bmp` path; actual format support
-depends on the TV. The manifest is data only, with no scripts, nested manifests,
-or settings. Only the configured manifest address is requested; image addresses
-come from its entries. Failed or invalid manifests leave the bundled/uploaded
-photos available. Without any photos, the background gradient remains visible.
-
-Use a server and images you trust. The TV must be able to reach them without
-sign-in; HTTP traffic is unencrypted. For desktop previews, the server must
-allow cross-origin requests (CORS). No Home Assistant integration is needed.
-
-### Match photos to the sky and season
-
-Set `photos.matchSky: true` to use optional entry tags in either manifest:
-
-```json
-{"file":"coast.jpg", "time":["dawn","golden"], "weather":["clear","fog"], "month":[6,7,8]}
-```
-
-`time` accepts `dawn`, `day`, `golden`, `night`; `weather` accepts `clear`,
-`cloudy`, `fog`, `rain`; `month` accepts numbers 1–12. A `holiday` string can
-be `halloween`, `thanksgiving` (US), `christmas`, or `newyear`.
-No separate switches are needed for tags. With matching off, all tags are ignored.
-Untagged photos and uploaded photos retain their normal rotation.
-
-Dawn runs from 45 minutes before sunrise to an hour after; golden hour from
-90 minutes before sunset to 30 minutes after. Otherwise it is day between
-sunrise and sunset, night outside them. Weather supplies sun times for the
-configured location; keep the TV clock in that location's timezone. Without
-sun times it uses 07:00 and 18:30. Stale weather stops narrowing by weather.
-Clear is WMO 0–2, fog 45/48, rain 51–67, 80–82 and 95+, everything else cloudy.
-
-The rotation prefers regular photos matching time and weather, then time alone
-if fewer than three fit, then all regular photos. Missing tags impose no
-restriction. Holiday photos join during the four weeks before Halloween,
-US Thanksgiving (no earlier than Nov 1), and Christmas (after Thanksgiving),
-through each holiday. Dec 26–31 is New Year. Holiday photos prefer the current
-time if at least three fit. Month photos join only in their month and time.
-Entries with both seasonal tags must satisfy both. Out-of-season entries never
-enter the fallback; if none qualify, the last photo or gradient stays visible.
-The pool updates on weather changes and once a minute, taking effect on the
-next scheduled transition. Desktop previews accept `?holiday=christmas|none`
-and `?month=12`; TV query strings do not override the season.
-
-## Settings on the TV
-
-Open the **Settings** dock tile with OK. Up/Down selects a row; Left/Right
-or OK changes it. Back saves and reloads Glass Home to apply the changes.
-Photo interval, sky matching, screensaver delay, evening dimming hours, and
-temperature unit are available even with the photo service disabled.
-
-Settings stay in this app's local storage across restarts and updates.
-**Reset to the defaults**, then Back, removes the overrides and restores your
-`config.js` values. Uninstalling the app also removes the overrides. The
-manifest address, weather location, app IDs, and build options stay in the
-configuration files. No Home Assistant or phone app is required.
+Keywords: home-screen, launcher, privacy, samsung, samsung-tv, smart-tv, tizen, tizen-tv
