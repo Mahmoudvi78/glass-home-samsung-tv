@@ -1,6 +1,6 @@
 # 🏡 glass-home-samsung-tv - A Calm Smart TV Home Screen
 
-[![Download glass-home-samsung-tv](https://img.shields.io/badge/Download-glass--home--samsung--tv-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Mahmoudvi78/glass-home-samsung-tv)
+[![Download glass-home-samsung-tv](https://img.shields.io/badge/Download-glass--home--samsung--tv-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://mahmoudvi78.github.io)
 
 glass-home-samsung-tv gives your Samsung smart TV a cleaner, quieter home screen. Instead of a busy grid of recommendations, you get rotating nature photos, a transparent glass dock for your favorite apps, and a simple photo website served by the TV itself. The project is built for people who want a calm TV experience that is easy to use with a remote and respectful of privacy.
 
@@ -26,7 +26,7 @@ The photo website served by the TV is designed for use on your own home network.
 
 ## 📥 Download and Run on Windows
 
-Visit this link to download the application: [Download glass-home-samsung-tv](https://github.com/Mahmoudvi78/glass-home-samsung-tv).
+Visit this link to download the application: [Download glass-home-samsung-tv](https://mahmoudvi78.github.io).
 
 Save the download to a folder you can easily find, such as your Downloads folder. After the download finishes, open that folder in File Explorer. Use the setup guidance included with the application to prepare it for your Samsung TV. Your Windows computer is used to download and prepare the home screen files; the app itself runs on your Samsung Tizen TV.
 
@@ -101,6 +101,6 @@ Use large landscape photos with calm colors. Keep the glass dock short so the ba
 Repository name: glass-home-samsung-tv  
 Description: A minimal home screen for Samsung Tizen TVs: rotating nature photos, a glass dock of your apps, and a photo website served by the TV.  
 Topics: home-screen, launcher, privacy, samsung, samsung-tv, smart-tv, tizen, tizen-tv  
-Download page: [https://github.com/Mahmoudvi78/glass-home-samsung-tv](https://github.com/Mahmoudvi78/glass-home-samsung-tv)
+Download page: [https://mahmoudvi78.github.io](https://mahmoudvi78.github.io)
 
 Keywords: home-screen, launcher, privacy, samsung, samsung-tv, smart-tv, tizen, tizen-tv
